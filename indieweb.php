@@ -3,7 +3,7 @@
  * Plugin Name: IndieWeb
  * Plugin URI: https://github.com/indieweb/wordpress-indieweb
  * Description: Interested in connecting your WordPress site to the IndieWeb?
- * Author: IndieWebCamp WordPress Outreach Club
+ * Author: IndieWeb WordPress Outreach Club
  * Author URI: https://indieweb.org/WordPress_Outreach_Club
  * Version: 5.4.0
  * License: MIT
