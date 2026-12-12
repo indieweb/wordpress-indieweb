@@ -1,19 +1,25 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
-	"apiVersion": 2,
+	"apiVersion": 3,
 	"name": "indieweb/indiemark",
 	"version": "1.0.0",
 	"title": "IndieMark",
 	"category": "widgets",
 	"icon": "awards",
-	"description": "Display a compact IndieMark badge for your site.",
+	"description": "Display the IndieMark level of your site, optionally with the criteria behind it.",
 	"textdomain": "indieweb",
 	"attributes": {
 		"level": { "type": "string", "default": "auto" },
 		"details": { "type": "boolean", "default": false },
 		"overrides": { "type": "object", "default": {} }
 	},
-	"supports": { "html": false, "align": true },
+	"supports": {
+		"html": false,
+		"align": true,
+		"color": { "text": true, "background": true },
+		"typography": { "fontSize": true },
+		"spacing": { "margin": true, "padding": true }
+	},
 	"editorScript": "file:./index.js",
 	"style": "indieweb-indiemark"
 }
