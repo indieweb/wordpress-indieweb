@@ -27,6 +27,11 @@
 				<p class="hcard-name p-name n"><?php echo esc_html( $name ); ?></p>
 			<?php
 		}
+		if ( $user->has_prop( 'pronouns' ) && $user->get( 'pronouns' ) ) {
+			?>
+			<p class="hcard-pronouns p-pronouns"><?php echo esc_html( $user->get( 'pronouns' ) ); ?></p>
+			<?php
+		}
 		if ( $args['email'] ) {
 			?>
 			<p>
@@ -36,7 +41,7 @@
 	</div> <!-- end hcard-header -->
 	<div class="hcard-body">
 		<ul class="hcard-properties">
-			<?php if ( $args['location'] && ( $user->has_prop( 'locality' ) || $user->has_prop( 'region' ) || $user->has_prop( 'country-name' ) ) ) { ?>
+			<?php if ( $args['location'] && ( $user->has_prop( 'locality' ) || $user->has_prop( 'region' ) || $user->has_prop( 'country_name' ) ) ) { ?>
 				<li class="h-adr adr">
 					<?php if ( $user->has_prop( 'locality' ) ) { ?>
 						<span class="p-locality locality"><?php echo esc_html( $user->get( 'locality' ) ); ?></span>
@@ -47,9 +52,9 @@
 						<span class="p-region region"><?php echo esc_html( $user->get( 'region' ) ); ?></span>
 						<?php
 					}
-					if ( $user->has_prop( 'country-name' ) ) {
+					if ( $user->has_prop( 'country_name' ) ) {
 						?>
-						<span class="p-country-name country-name"><?php echo esc_html( $user->get( 'country-name' ) ); ?></span>
+						<span class="p-country-name country-name"><?php echo esc_html( $user->get( 'country_name' ) ); ?></span>
 					<?php } ?>
 				</li>
 				<?php
@@ -58,6 +63,13 @@
 				?>
 				<li>
 					<a class="p-tel tel" href="tel:<?php echo esc_attr( $user->get( 'tel' ) ); ?>"><?php echo esc_html( $user->get( 'tel' ) ); ?></a>
+				</li>
+				<?php
+			}
+			if ( $user->has_prop( 'pgp' ) && $user->get( 'pgp' ) ) {
+				?>
+				<li>
+					<a class="u-key key" href="<?php echo esc_url( $user->get( 'pgp' ) ); ?>"><?php esc_html_e( 'PGP Key', 'indieweb' ); ?></a>
 				</li>
 			<?php } ?>
 		</ul> <!-- end hcard-properties -->

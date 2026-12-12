@@ -102,7 +102,7 @@ class User {
 			),
 			'mastodon'  => array(
 				'baseurl' => '%s',
-				'display' => \__( 'Mastodon Server (URL)', 'indieweb' ),
+				'display' => \__( 'Mastodon profile URL', 'indieweb' ),
 			),
 		);
 		return \apply_filters( 'wp_relme_silos', $silos );
@@ -181,6 +181,10 @@ class User {
 			'honorific_prefix' => array(
 				'title'       => \__( 'Honorific Prefix', 'indieweb' ),
 				'description' => \__( 'e.g. Mrs., Mr. Dr.', 'indieweb' ),
+			),
+			'pronouns'         => array(
+				'title'       => \__( 'Pronouns', 'indieweb' ),
+				'description' => \__( 'e.g. she/her, he/him, they/them', 'indieweb' ),
 			),
 		);
 		return \apply_filters( 'wp_user_extrafields', $extras );
@@ -263,6 +267,9 @@ class User {
 			'me',
 			array(
 				'get_callback' => function ( $user ) {
+					if ( empty( $user['id'] ) ) {
+						return array();
+					}
 					$rel_me = self::get_rel_me( $user['id'] );
 					return $rel_me ? array_values( $rel_me ) : array();
 				},
@@ -273,6 +280,9 @@ class User {
 			'first_name',
 			array(
 				'get_callback' => function ( $user ) {
+					if ( empty( $user['id'] ) ) {
+						return '';
+					}
 					return \get_user_meta( $user['id'], 'first_name', true );
 				},
 			)

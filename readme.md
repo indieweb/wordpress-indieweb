@@ -5,8 +5,8 @@
 - Tags: indieweb, webmention, POSSE, indieauth
 - Requires at least: 6.2
 - Requires PHP: 7.4
-- Tested up to: 7.1
-- Stable tag: 5.3.1
+- Tested up to: 7.2
+- Stable tag: 5.4.0
 - License: MIT
 - License URI: http://opensource.org/licenses/MIT
 
@@ -86,6 +86,10 @@ add_filter(
 
 The directories are searched in order and the first match wins, so adding a directory to the front of the list also replaces a bundled icon. Use `indieweb_icon_title` to set a readable title for your icon, and `pre_indieweb_icon_svg` to return the SVG markup directly instead of adding a file. Icons that are not part of the bundled set have no color of their own, they use the color of the surrounding text.
 
+### Does it work with block themes (Full Site Editing)?
+
+Yes. The plugin does not change your theme, so the profile fields and the rel-me links in the `<head>` work with every theme. The h-card and rel-me widgets need a widget area, and block themes do not have one.
+
 ### What about plugin XYZ?
 
 If you think we missed a plugin reference, please file an issue on [Github](https://github.com/indieweb/wordpress-indieweb/issues).
@@ -106,8 +110,15 @@ One could certainly download, install, and activate some or all of these plugins
 
 Project maintained on github at [indieweb/wordpress-indieweb](https://github.com/indieweb/wordpress-indieweb).
 
-### 5.3.1
+### 5.4.0
+* Tested with WordPress 7.2
+* Added a pronouns field to the profile, shown as `p-pronouns` in the h-card
+* Show the PGP key in the h-card
+* Fix the country not being shown in the h-card
 * Restored the `HCard_User` class name, themes that check for it show the h-card again
+* Fix REST API user fields when the user has no ID
+* Renamed the "Mastodon Server (URL)" profile field to "Mastodon profile URL"
+* Added a FAQ entry about block themes
 
 ### 5.3.0
 * Reduced the bundled icons from 3,447 to 73, `indieweb.css` is now about 3 KB instead of 121 KB
