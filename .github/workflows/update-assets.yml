@@ -7,7 +7,10 @@ on:
     paths:
       - '.wordpress-org/**'
       - 'readme.md'
-      - '.github/workflows/update-assets.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   trunk:
@@ -16,11 +19,30 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # A version bump sets the new Stable tag before the release creates that tag, and a changelog
+      # entry can be written before the bump. Skip until the readme describes the released version.
+      - name: Check that the Stable tag is released
+        id: stable
+        run: |
+          STABLE_TAG=$(grep -m 1 'Stable tag:' readme.md | awk '{print $NF}')
+          CHANGELOG=$(grep -m 1 -E '^### [0-9]+\.[0-9]+' readme.md | awk '{print $2}')
+          if ! git rev-parse -q --verify "refs/tags/${STABLE_TAG}" > /dev/null; then
+            echo "Stable tag ${STABLE_TAG} is not released yet, skipping."
+          elif [ "${CHANGELOG}" != "${STABLE_TAG}" ]; then
+            echo "Changelog is at ${CHANGELOG}, Stable tag is ${STABLE_TAG}, skipping."
+          else
+            echo "released=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: WordPress.org plugin asset/readme update
-        uses: 10up/action-wordpress-plugin-asset-update@stable
+        if: steps.stable.outputs.released == 'true'
+        uses: 10up/action-wordpress-plugin-asset-update@2480306f6f693672726d08b5917ea114cb2825f7 # 2.2.0
         env:
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SLUG: indieweb
           README_NAME: readme.md
+          IGNORE_OTHER_FILES: true
