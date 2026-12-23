@@ -8,13 +8,13 @@
 - Tested up to: 7.2
 - Stable tag: 5.4.0
 - License: MIT
-- License URI: http://opensource.org/licenses/MIT
+- License URI: https://opensource.org/license/mit
 
 IndieWeb for WordPress!
 
 ## Description
 
-The IndieWeb Plugin for Wordpress helps you establish your IndieWeb identity by extending the user profile to provide [rel-me](https://indieweb.org/rel-me) and [h-card](https://indieweb.org/h-card) fields and optionally adding widgets to display this. It also includes a bundled installer for a core set of IndieWeb-related plugins. It's meant to be a one-stop shop to help WordPress users quickly and easily join the growing [IndieWeb](https://indieweb.org) movement (see below).
+The IndieWeb Plugin for WordPress helps you establish your IndieWeb identity by extending the user profile to provide [rel-me](https://indieweb.org/rel-me) and [h-card](https://indieweb.org/h-card) fields and optionally adding widgets to display this. It also includes a bundled installer for a core set of IndieWeb-related plugins. It's meant to be a one-stop shop to help WordPress users quickly and easily join the growing [IndieWeb](https://indieweb.org) movement (see below).
 
 Some of these plugins allow you to:
 
@@ -30,7 +30,7 @@ Some of these plugins allow you to:
 
 ### The IndieWeb
 
-**The [IndieWeb](https://indieweb.org/) is a people-focused alternative to the ‘corporate web’ that allows you to be the hub of your own web presence.** It's been written about in [Wired](http://www.wired.com/2013/08/indie-web/), [The Atlantic](http://www.theatlantic.com/technology/archive/2014/08/the-new-editors-of-the-internet/378983/), [Slate](http://www.slate.com/blogs/future_tense/2014/04/25/indiewebcamps_create_tools_for_a_new_internet.html), and [Gigaom](https://gigaom.com/2014/09/03/dont-like-facebook-owning-and-controlling-your-content-use-tools-that-support-the-open-web/) amongst others.
+**The [IndieWeb](https://indieweb.org/) is a people-focused alternative to the ‘corporate web’ that allows you to be the hub of your own web presence.** It's been written about in [Wired](https://www.wired.com/2013/08/indie-web/), [The Atlantic](https://www.theatlantic.com/technology/archive/2014/08/the-new-editors-of-the-internet/378983/), [Slate](https://slate.com/technology/2014/04/indiewebcamps-create-tools-for-a-new-internet.html), and [Gigaom](https://gigaom.com/2014/09/03/dont-like-facebook-owning-and-controlling-your-content-use-tools-that-support-the-open-web/) amongst others.
 
 ### The IndieWeb, like WordPress, feels that your content is yours
 
@@ -50,29 +50,27 @@ IndieWeb for WordPress includes a plugin installer program. A Getting Started Gu
 
 ### Where can I find help? Can I contribute?
 
-A group of web developers (including those knowledgeable about WordPress, among many other web technologies) can be found discussing and working on IndieWeb related technologies in the wiki at [indieweb.org](https://indieweb.org) or in the #IndieWeb [IRC on Freenode](https://indieweb.org/IRC). WordPress specific portions of the IndieWeb camp can be found at [WordPress](https://indieweb.org/wordpress), [Getting Started on WordPress](https://indieweb.org/Getting_Started_on_WordPress), [Examples](https://indieweb.org/WordPress/Examples), and other [plugins](https://indieweb.org/WordPress/Plugins).
+A group of web developers (including those knowledgeable about WordPress, among many other web technologies) can be found discussing and working on IndieWeb related technologies in the wiki at [indieweb.org](https://indieweb.org) or in the [IndieWeb chat](https://indieweb.org/discuss). WordPress specific portions of the IndieWeb camp can be found at [WordPress](https://indieweb.org/wordpress), [Getting Started on WordPress](https://indieweb.org/Getting_Started_on_WordPress), [Examples](https://indieweb.org/WordPress/Examples), and other [plugins](https://indieweb.org/WordPress/Plugins).
 
 If you need additional assistance, feel free to reach out to any of the [WordPress Outreach Club](https://indieweb.org/WordPress_Outreach_Club) members via the website, our individual websites, or our social media presences -- we're happy to help!
 
 ### Why IndieWeb?
 
-Find more information and details for the motivations for joining the IndieWeb at https://indieweb.org/Why
+Find more information and details for the motivations for joining the IndieWeb at [indieweb.org/Why](https://indieweb.org/Why).
 
 ### An icon for my profile is missing. What can I do?
 
-The plugin ships a curated set of icons, so not every site has one. If you think an icon should be part of the plugin, please file an issue on [Github](https://github.com/indieweb/wordpress-indieweb/issues).
+The plugin ships a curated set of icons, so not every site has one. If you think an icon should be part of the plugin, please file an issue on [GitHub](https://github.com/indieweb/wordpress-indieweb/issues).
 
 You can also add icons yourself. The plugin searches a list of directories for a file named after the domain, for example `example.svg` for `example.com`. Add your own directory with the `indieweb_icon_file_dirs` filter:
 
-```php
-add_filter(
-	'indieweb_icon_file_dirs',
-	function ( $dirs ) {
-		$dirs[] = get_stylesheet_directory() . '/indieweb-icons/';
-		return $dirs;
-	}
-);
-```
+	add_filter(
+		'indieweb_icon_file_dirs',
+		function ( $dirs ) {
+			$dirs[] = get_stylesheet_directory() . '/indieweb-icons/';
+			return $dirs;
+		}
+	);
 
 The directories are searched in order and the first match wins, so adding a directory to the front of the list also replaces a bundled icon. Use `indieweb_icon_title` to set a readable title for your icon, and `pre_indieweb_icon_svg` to return the SVG markup directly instead of adding a file. Icons that are not part of the bundled set have no color of their own, they use the color of the surrounding text.
 
@@ -82,23 +80,24 @@ Yes. The plugin does not change your theme, so the profile fields and the rel-me
 
 ### What about plugin XYZ?
 
-If you think we missed a plugin reference, please file an issue on [Github](https://github.com/indieweb/wordpress-indieweb/issues).
+If you think we missed a plugin reference, please file an issue on [GitHub](https://github.com/indieweb/wordpress-indieweb/issues).
 
 ### What plugins are included in this package? Can I install them separately?
 
 One could certainly download, install, and activate some or all of these plugins separately, picking and choosing features as needed, but it is much quicker and easier to utilize the interface provided by this IndieWeb plugin to install and activate them.
 
-* Webmention (Required) - allows you to send and receive by adding webmention support to WordPress. Mentions show up as comments on your site.
-* Post Kinds - Allows you to reply/like/RSVP etc to another site from your own, by adding support for kinds of posts to WordPress.
-* Syndication Links - Automatically adds syndication links from a supported syndication plugin or by manual entry in the post editor. Support for NextScripts: Social Networks Auto-Poster (aka SNAP), the Medium plugin, and a few others.
-* MicroPub - A MicroPub Server for publishing posts using third-party Micropub clients
-* IndieAuth - Adds an IndieAuth endpoint to WordPress.
-* Simple Location - adds basic location and weather support to WordPress posts
-
+* [Webmention](https://wordpress.org/plugins/webmention/) - allows you to send and receive by adding webmention support to WordPress. Mentions show up as comments on your site.
+* [Micropub](https://wordpress.org/plugins/micropub/) - A Micropub Server for publishing posts using third-party Micropub clients
+* [Post Kinds](https://wordpress.org/plugins/indieweb-post-kinds/) - Allows you to reply/like/RSVP etc to another site from your own, by adding support for kinds of posts to WordPress. Sites that can run it get [Post Kinds for IndieWeb in Block Themes](https://wordpress.org/plugins/post-kinds-for-indieweb-in-block-themes/) recommended instead.
+* [Syndication Links](https://wordpress.org/plugins/syndication-links/) - Automatically adds syndication links from a supported syndication plugin or by manual entry in the post editor.
+* [IndieAuth](https://wordpress.org/plugins/indieauth/) - Adds an IndieAuth endpoint to WordPress.
+* [Simple Location](https://wordpress.org/plugins/simple-location/) - adds basic location and weather support to WordPress posts
+* [WebSub](https://wordpress.org/plugins/pubsubhubbub/) - notifies subscribers of your feeds in real time when you publish
+* [IndieBlocks](https://wordpress.org/plugins/indieblocks/) - adds blocks for IndieWeb post types like replies, likes and bookmarks to the block editor
 
 ## Changelog
 
-Project maintained on github at [indieweb/wordpress-indieweb](https://github.com/indieweb/wordpress-indieweb).
+Project maintained on GitHub at [indieweb/wordpress-indieweb](https://github.com/indieweb/wordpress-indieweb).
 
 ### 5.4.0
 * Tested with WordPress 7.2
@@ -301,7 +300,7 @@ Project maintained on github at [indieweb/wordpress-indieweb](https://github.com
 * Bridgy Publish plugin to assist people in Publish.
 * Remove Webactions in attempt to narrow focus
 * Remove IndieWeb Press This as not distributed through wordpress repo
-* Switch plugin installer from TGM to simpler https://github.com/dcooney/wordpress-plugin-installer
+* Switch plugin installer from TGM to simpler [WordPress Plugin Installer](https://github.com/dcooney/wordpress-plugin-installer)
 * Fix issue where extra user properties were incorrectly sanitized
 * Handle an @ in the twitter username
 * If silo field contains valid URL, pass through instead of adding baseurl
@@ -376,4 +375,4 @@ Project maintained on github at [indieweb/wordpress-indieweb](https://github.com
 1. Upload the `indieweb`-folder to the `/wp-content/plugins/` directory
 2. Activate the plugin through the *Plugins* menu in WordPress
 3. ...and that's it :)
-4. Seriously though, this plugin includes a number of other configurable files as well as services, which need to be set up/configured individually. A good resource for details on setting them up quickly can be found at <a href="https://indieweb.org/Getting_Started_on_WordPress">IndieWeb: Getting Started on WordPress</a>. We also recommend viewing the instruction pages of the individual sub-plugins themselves.
+4. Seriously though, this plugin includes a number of other configurable files as well as services, which need to be set up/configured individually. A good resource for details on setting them up quickly can be found at [IndieWeb: Getting Started on WordPress](https://indieweb.org/Getting_Started_on_WordPress). We also recommend viewing the instruction pages of the individual sub-plugins themselves.
