@@ -265,7 +265,7 @@ class Plugin_Installer {
 	 * @param string $plugin_slug The WordPress.org plugin slug.
 	 * @return bool True if the plugin is installed and active.
 	 */
-	private static function is_plugin_active_by_slug( $plugin_slug ) {
+	public static function is_plugin_active_by_slug( $plugin_slug ) {
 		$plugin_file = self::get_installed_plugin_file( $plugin_slug );
 
 		return ! empty( $plugin_file ) && \is_plugin_active( $plugin_file );

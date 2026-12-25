@@ -1,0 +1,9 @@
+.wp-block-indieweb-indiemark { box-sizing: border-box; }
+.wp-block-indieweb-indiemark .indieweb-indiemark-title { display: flex; align-items: center; gap: .65em; margin: 0; font-weight: 600; }
+.wp-block-indieweb-indiemark .indieweb-indiemark-seal { width: 2.5em; height: 2.5em; flex-shrink: 0; }
+.wp-block-indieweb-indiemark .indieweb-indiemark-level { margin-block: 1.25em .25em; font-size: .85em; font-weight: 600; }
+.wp-block-indieweb-indiemark ul { margin: 0; padding: 0; list-style: none; }
+.wp-block-indieweb-indiemark li { position: relative; margin-block: .35em; padding-inline-start: 1.5em; }
+.wp-block-indieweb-indiemark li::before { position: absolute; inset-inline-start: 0; content: "\25CB"; content: "\25CB" / ""; }
+.wp-block-indieweb-indiemark li.is-met::before { content: "\2713"; content: "\2713" / ""; }
+.wp-block-indieweb-indiemark small { display: block; }
